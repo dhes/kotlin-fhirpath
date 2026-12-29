@@ -9,6 +9,11 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositories {
+        mavenLocal {
+            content {
+                includeVersionByRegex("dev\\.ohs\\.fhir", "fhir-model-r(4|4b|5)(-jvm|-js|-wasm-wasi)?", ".*byname-SNAPSHOT")
+            }
+        }
         google()
         mavenCentral()
     }
