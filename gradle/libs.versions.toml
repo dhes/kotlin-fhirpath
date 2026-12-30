@@ -23,10 +23,10 @@ kotest-assertions-core = { module = "io.kotest:kotest-assertions-core", version.
 kotest-framework-engine = { module = "io.kotest:kotest-framework-engine", version.ref = "kotest" }
 kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
 kotlin-fhir = { module = "dev.ohs.fhir:fhir-model", version.ref = "kotlin-fhir" }
-kotlin-fhir-r4 = { module = "dev.ohs.fhir:fhir-model-r4", version = "1.0.0-rc04.1-byname-SNAPSHOT" }
+kotlin-fhir-r4 = { module = "dev.ohs.fhir:fhir-model-r4", version = "1.0.0-byname-SNAPSHOT" }
 kotlin-poet = { module = "com.squareup:kotlinpoet", version.ref = "kotlin-poet" }
-kotlin-fhir-r4b = { module = "dev.ohs.fhir:fhir-model-r4b", version = "1.0.0-rc04.1-byname-SNAPSHOT" }
-kotlin-fhir-r5 = { module = "dev.ohs.fhir:fhir-model-r5", version = "1.0.0-rc04.1-byname-SNAPSHOT" }
+kotlin-fhir-r4b = { module = "dev.ohs.fhir:fhir-model-r4b", version = "1.0.0-byname-SNAPSHOT" }
+kotlin-fhir-r5 = { module = "dev.ohs.fhir:fhir-model-r5", version = "1.0.0-byname-SNAPSHOT" }
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlin-serialization-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-serialization", version.ref = "kotlin" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
