@@ -16,30 +16,18 @@
 
 package dev.ohs.fhir.model.r4.ext
 
-import dev.ohs.fhir.model.r4.Enumeration
-import dev.ohs.fhir.model.r4.typeElementsOf
+import dev.ohs.fhir.model.r4.FhirObject
 
-private val enumerationElements = listOf("id", "extension", "value")
+internal fun Any.getProperty(name: String): Any? = (this as? FhirObject)?.getElement(name)
 
-internal fun Any.getProperty(name: String): Any? =
-  if (this is Enumeration<*>) {
-    when (name) {
-      "id" -> id
-      "extension" -> extension
-      "value" -> value
-      else -> null
-    }
-  } else {
-    typeElementsOf(this)?.get(this, name)
-  }
-
-internal fun Any.hasProperty(name: String): Boolean = elementNames()?.contains(name) ?: false
+internal fun Any.hasProperty(name: String): Boolean =
+  (this as? FhirObject)?.elementNames()?.contains(name) ?: false
 
 internal fun Any.getAllChildren(): List<Any> {
-  val names = elementNames() ?: return emptyList()
+  if (this !is FhirObject) return emptyList()
   return buildList {
-    for (name in names) {
-      when (val value = this@getAllChildren.getProperty(name)) {
+    for (name in elementNames()) {
+      when (val value = getElement(name)) {
         null -> {}
         is List<*> -> addAll(value.filterNotNull())
         else -> add(value)
@@ -47,6 +35,3 @@ internal fun Any.getAllChildren(): List<Any> {
     }
   }
 }
-
-private fun Any.elementNames(): List<String>? =
-  if (this is Enumeration<*>) enumerationElements else typeElementsOf(this)?.names
